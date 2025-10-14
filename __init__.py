@@ -4,7 +4,7 @@ from mathutils import Vector
 
 bl_info = {
     "name": "_ Z. Smart Origin Setter",
-    "author": "Your Name",
+    "author": "Yame",
     "version": (1, 2),
     "blender": (4, 0, 0),
     "location": "View3D > Sidebar > Tool",
@@ -120,7 +120,54 @@ class VIEW3D_PT_smart_origin_panel(bpy.types.Panel):
 
     def draw(self, context):
         layout = self.layout
-        layout.operator("object.smart_origin", icon="PIVOT_CURSOR")
+        col = layout.column(align=False)
+
+        col.operator("object.smart_origin", icon="PIVOT_CURSOR")
+
+        # -------------------------------
+        col.separator()
+        box = col.box()
+        box.label(text="【オブジェクトの原点を移動】", icon="OBJECT_ORIGIN")
+        box.label(text="・原点を3Dカーソルへ")
+
+        # 手順部分を強調（ネストボックス）
+        sub = box.box()
+        sub.label(text="オブジェクトモード")
+        sub.label(text="  > Set Origin")
+        sub.label(text="  > Origin to 3D Cursor")
+
+        # -------------------------------
+        col.separator()
+        box = col.box()
+        box.label(text="【オブジェクトを移動】", icon="OBJECT_DATA")
+        box.label(text="・オブジェクトを3Dカーソルへ原点で")
+        box.label(text="  合わせる")
+
+        sub = box.box()
+        sub.label(text="オブジェクトモード")
+        sub.label(text="  > Shift＋S")
+        sub.label(text="  > Selection to Cursor")
+
+        # -------------------------------
+        col.separator()
+        box = col.box()
+        box.label(text="【3Dカーソルを移動】", icon="CURSOR")
+        box.label(text="・3Dカーソルを原点に移動")
+
+        sub = box.box()
+        sub.label(text="オブジェクトモード")
+        sub.label(text="  > Shift＋S")
+        sub.label(text="  > Cursor to Selected")
+
+        box.label(text="・マウスの位置に3Dカーソルを移動")
+        sub = box.box()
+        sub.label(text="オブジェクトモード")
+        sub.label(text="  > Shift＋右クリック")
+
+        box.label(text="・3Dカーソルの位置をリセット")
+        sub = box.box()
+        sub.label(text="オブジェクトモード")
+        sub.label(text="  > Shift＋C")
 
 
 def register():
